@@ -1,0 +1,63 @@
+@extends('layouts.admin')
+@section('title', 'Отзывы')
+@section('content')
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">Модерация</div>
+            <h1 class="heading">{{ $film ? 'Отзывы: ' . $film->name : 'Отзывы к фильмам' }}</h1>
+            <p class="subheading">Одобряйте отзывы или удаляйте их из каталога.</p>
+        </div>
+        @if ($film)
+            <a class="btn secondary" href="{{ route('admin.films.show', $film) }}">← К фильму</a>
+        @endif
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Фильм</th>
+                    <th>Пользователь</th>
+                    <th>Отзыв</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($reviews as $review)
+                    <tr>
+                        <td>
+                            @if ($review->film && !$review->film->trashed())
+                                <a class="text-link"
+                                href="{{ route('admin.films.show', $review->film) }}">{{ $review->film->name }}</a>@else<strong>{{ $review->film?->name ?? 'Фильм' }}</strong>
+                                <span class="muted">(удалён)</span>
+                            @endif
+                        </td>
+                        <td>{{ $review->user?->fio ?? 'Пользователь' }} @if (!$review->user || $review->user->trashed())
+                                <span class="muted">(удалён)</span>
+                            @endif
+                        </td>
+                        <td class="review-message">{{ $review->message }}</td>
+                        <td>
+                            @if ($review->is_approved)
+                            <span class="badge ok">Одобрен</span>@else<span class="badge">Ожидает</span>
+                            @endif
+                        </td>
+                        <td>
+                            <div class="actions">
+                                @unless ($review->is_approved)
+                                    <form method="post" action="{{ route('admin.reviews.approved', $review) }}">@csrf
+                                        @method('PATCH')<button class="btn small">Одобрить</button></form>
+                                @endunless
+                                <form method="post" action="{{ route('admin.reviews.destroy', $review) }}"
+                                    onsubmit="return confirm('Удалить отзыв?')">
+                                    @csrf @method('DELETE')<button class="btn danger small">Удалить</button></form>
+                            </div>
+                        </td>
+                </tr>@empty<tr>
+                        <td colspan="5" class="muted">Отзывов пока нет.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>{{ $reviews->links('admin.partials.pagination') }}
+@endsection

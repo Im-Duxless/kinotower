@@ -16,7 +16,7 @@ test('an administrator can sign in and sign out through the admin guard', functi
         ->assertRedirect(route('admin.dashboard'));
     $this->assertAuthenticatedAs($admin, 'admin');
     $this->assertGuest('web');
-    $this->get(route('admin.dashboard'))->assertOk()->assertSee('Последние фильмы');
+    $this->get(route('admin.dashboard'))->assertOk()->assertSee('Недавно добавленные');
     $this->get(route('admin.login'))->assertRedirect(route('admin.dashboard'));
 
     $this->post(route('admin.logout'))->assertRedirect(route('admin.login'));

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.auth')
 
 @section('title', 'Вход')
 @section('body-class', 'login-body')
@@ -16,7 +16,8 @@
                     @csrf
                     <div class="field">
                         <label for="email">Email</label>
-                        <input id="email" name="email" type="email" inputmode="email" value="{{ old('email') }}" placeholder="admin@example.com" maxlength="255" autocomplete="username" required
+                        <input id="email" name="email" type="email" inputmode="email" value="{{ old('email') }}"
+                            placeholder="admin@example.com" maxlength="255" autocomplete="username" required
                             @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
                         @error('email')
                             <p class="field-error" id="email-error" role="alert">{{ $message }}</p>
@@ -26,9 +27,11 @@
                     <div class="field">
                         <label for="password">Пароль</label>
                         <div class="password-field">
-                            <input id="password" name="password" type="password" placeholder="Введите пароль" maxlength="72" autocomplete="current-password" required
+                            <input id="password" name="password" type="password" placeholder="Введите пароль"
+                                maxlength="72" autocomplete="current-password" required
                                 @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
-                            <button type="button" class="password-toggle" data-password-toggle aria-controls="password" aria-label="Показать пароль" aria-pressed="false" hidden>
+                            <button type="button" class="password-toggle" data-password-toggle aria-controls="password"
+                                aria-label="Показать пароль" aria-pressed="false" hidden>
                                 <x-admin.icon name="eye" />
                             </button>
                         </div>
